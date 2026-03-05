@@ -1,4 +1,14 @@
+using comp4513_blog_site.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
+
+
+// Add DbContext to DI container
+builder.Services.AddDbContext<BlogContext>(options =>
+	options.UseInMemoryDatabase("blog"));
+
+
 
 // Add services to the container.
 builder.Services.AddRazorPages();

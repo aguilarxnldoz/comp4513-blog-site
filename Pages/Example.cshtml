@@ -1,0 +1,30 @@
+@page
+@model ExampleModel;
+
+@{
+	var message = "Intro to Razor Pages";
+}
+
+
+<h1>Example Page</h1>
+<p>@message</p>
+<p>This is: @Model.Name</p>
+<p>Today is @ViewData["Date"]</p>
+
+<form>
+	<label asp-for="Name">Enter your name:</label>
+	<input type="text" asp-for="Name">
+	@* <input type="submit" asp-for="Save"/> *@
+</form>
+
+@{
+	List<string> words = new List<string>{
+		"Hello", "there,", @Model.Name
+		};
+	
+
+}
+
+@foreach(var word in words){
+	<span>@word</span>
+}
