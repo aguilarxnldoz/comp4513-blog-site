@@ -24,7 +24,6 @@ if (app.Environment.IsDevelopment())
 		Dbinitializer.Initialize(context);
 	}
 }
-
  // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {

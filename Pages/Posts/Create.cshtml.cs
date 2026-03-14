@@ -20,7 +20,7 @@ namespace comp4513_blog_site.Pages.Posts
         }
 
         [BindProperty]
-        public Post Post { get; set; } = default!;
+        public CreatePostInput Input { get; set; } = default!;
 
         public SelectList AuthorOptions { get; set; } = default!;
 
@@ -43,23 +43,17 @@ namespace comp4513_blog_site.Pages.Posts
                 return Page();
             }
 
-            var newPost = new Post();
-
-            if (await TryUpdateModelAsync<Post>(
-                newPost,
-                "post",
-                p => p.Title,
-                p => p.Content,
-                p => p.AuthorId,
-                p => p.CategoryId
-            ))
+            var newPost = new Post
             {
-                _context.Posts.Add(newPost);
-                await _context.SaveChangesAsync();
-                return RedirectToPage("/Index");
-            }
+                Title = Input.Title,
+                Content = Input.Content,
+                AuthorId = Input.AuthorId,
+                CategoryId = Input.CategoryId
+            };
 
-            return Page();
+            _context.Posts.Add(newPost);
+            await _context.SaveChangesAsync();
+            return RedirectToPage("/Index");
         }
     }
 }
