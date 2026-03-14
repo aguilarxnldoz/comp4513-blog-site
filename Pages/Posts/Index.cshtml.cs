@@ -23,7 +23,7 @@ namespace comp4513_blog_site.Pages.Posts
 
         public async Task OnGetAsync()
         {
-            Post = await _context.Post.ToListAsync();
+            Post = await _context.Posts.ToListAsync();
         }
     }
 }

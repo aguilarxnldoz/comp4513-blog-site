@@ -30,7 +30,7 @@ namespace comp4513_blog_site.Pages.Posts
                 return NotFound();
             }
 
-            var post =  await _context.Post.FirstOrDefaultAsync(m => m.Id == id);
+            var post =  await _context.Posts.FirstOrDefaultAsync(m => m.Id == id);
             if (post == null)
             {
                 return NotFound();
@@ -71,7 +71,7 @@ namespace comp4513_blog_site.Pages.Posts
 
         private bool PostExists(int id)
         {
-            return _context.Post.Any(e => e.Id == id);
+            return _context.Posts.Any(e => e.Id == id);
         }
     }
 }
